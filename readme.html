@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated README — Hanu Reddy Realty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #921c1f;
+      --bg: #0b0d12;
+      --panel: rgba(255, 255, 255, 0.04);
+      --text: #f4f1ea;
+      --muted: #9aa3b5;
+      --line: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Lato, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(146, 28, 31, 0.22), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(146, 28, 31, 0.12), transparent 25%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.35), transparent),
+        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,.25), transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, rgba(255,255,255,.2), transparent),
+        radial-gradient(1px 1px at 85% 20%, rgba(255,255,255,.3), transparent);
+      animation: drift 18s linear infinite;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-40px); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(146, 28, 31, 0.45);
+      background: rgba(146, 28, 31, 0.12);
+      color: #ffd8d9;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .badge-dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 0 0 rgba(146, 28, 31, 0.6);
+      animation: ping 1.8s ease-out infinite;
+    }
+
+    @keyframes ping {
+      0% { box-shadow: 0 0 0 0 rgba(146, 28, 31, 0.55); }
+      100% { box-shadow: 0 0 0 12px rgba(146, 28, 31, 0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    h1 {
+      font-family: Outfit, sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 1rem 0 0.5rem;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #fff, #ffd8d9, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 4s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .type-line {
+      min-height: 1.6em;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .type-line::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 3px;
+      background: var(--red);
+      vertical-align: -2px;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 2.6rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 0.6rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(146, 28, 31, 0.35);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .banner {
+      width: 100%;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      animation: floatIn 0.9s ease both;
+    }
+
+    .banner img, .banner object {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin: 1.5rem 0;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.15rem;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: rise 0.7s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.15s; }
+    .card:nth-child(3) { animation-delay: 0.25s; }
+    .card:nth-child(4) { animation-delay: 0.35s; }
+    .card:nth-child(5) { animation-delay: 0.45s; }
+    .card:nth-child(6) { animation-delay: 0.55s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: none; }
+    }
+
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-family: Outfit, sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card .icon {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 0.6rem;
+      display: grid;
+      place-items: center;
+      background: rgba(146, 28, 31, 0.18);
+      color: #ffd8d9;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    section {
+      margin: 2.5rem 0;
+    }
+
+    .section-title {
+      font-family: Outfit, sans-serif;
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      margin: 0 0 0.75rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    .flow {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .flow img { width: 100%; display: block; }
+
+    .sections {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .sections li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      border-radius: 0.8rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.03);
+      opacity: 0;
+      transform: translateX(-12px);
+      animation: slideIn 0.55s ease forwards;
+    }
+
+    .sections li:nth-child(odd) { animation-delay: 0.05s; }
+    .sections li:nth-child(even) { animation-delay: 0.12s; }
+    .sections li:nth-child(3n) { animation-delay: 0.18s; }
+
+    @keyframes slideIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    .num {
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .sections a {
+      color: #ffd8d9;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .code {
+      background: #12151c;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      padding: 1rem 1.1rem;
+      overflow: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #d7dde8;
+      position: relative;
+    }
+
+    .code .copied {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: var(--red);
+      color: #fff;
+      border: 0;
+      border-radius: 0.4rem;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tree span {
+      display: inline-block;
+      opacity: 0;
+      animation: typeRow 0.01s forwards;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .spinner-demo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.12);
+      border-top-color: var(--red);
+      margin: 1rem auto 0;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge"><span class="badge-dot"></span> Animated README</div>
+      <h1>Hanu Reddy Realty</h1>
+      <p class="type-line" id="typeLine"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="index.html">Open Live Website</a>
+        <a class="btn btn-ghost" href="README.md">Plain README.md</a>
+        <a class="btn btn-ghost" href="index.html#view3d">Jump to 3D View</a>
+      </div>
+      <div class="spinner-demo" aria-hidden="true"></div>
+    </header>
+
+    <div class="banner">
+      <img src="assets/readme-banner.svg" alt="Animated project banner" />
+    </div>
+
+    <section>
+      <h2 class="section-title">What this project includes</h2>
+      <p class="muted">A responsive real-estate experience with glass UI, carousels, and an interactive Three.js property viewer.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">1</div><h3>Loading Spinner</h3><p>Brand overlay with brick-red ring before first paint.</p></article>
+        <article class="card"><div class="icon">2</div><h3>Hero Search</h3><p>All / Buy / Rent tabs, cities, location, market segment.</p></article>
+        <article class="card"><div class="icon">3</div><h3>Property Orbit</h3><p>3D-tilted featured listings with swipe and dots.</p></article>
+        <article class="card"><div class="icon">4</div><h3>Three.js Viewer</h3><p>Villa, Tower, Office with floors, day/night, fullscreen.</p></article>
+        <article class="card"><div class="icon">5</div><h3>Agents & Stats</h3><p>Team rails plus animated impact counters.</p></article>
+        <article class="card"><div class="icon">6</div><h3>Enquire CTA</h3><p>Lead form, WhatsApp and Call floating actions.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Animated stack flow</h2>
+      <div class="flow">
+        <img src="assets/readme-flow.svg" alt="HTML CSS JS Three.js animated flow" />
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">All page sections</h2>
+      <ul class="sections" id="sectionList"></ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">Run locally (MAMP)</h2>
+      <p class="muted">Project path: <code>C:\MAMP\htdocs\website</code></p>
+      <div class="code">
+        <button class="copied" type="button" id="copyBtn">Copy</button>
+        <pre id="runCmd">http://localhost:8888/website/
+http://localhost:8888/website/readme.html</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Folder structure</h2>
+      <div class="code tree" id="tree"></div>
+    </section>
+
+    <footer>
+      Inspired by hanureddyrealty.com · Demo / learning build · Open <a href="index.html" style="color:#ffd8d9">the website</a>
+    </footer>
+  </div>
+
+  <script>
+    const phrases = [
+      "Responsive 3D real estate website",
+      "Glassmorphism hero + property orbit",
+      "Interactive Three.js villa, tower & office",
+      "MAMP ready · no build step required",
+    ];
+
+    const typeEl = document.getElementById("typeLine");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function tickType() {
+      const current = phrases[phraseIndex];
+      if (!deleting) {
+        charIndex += 1;
+        typeEl.textContent = current.slice(0, charIndex);
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(tickType, 1400);
+          return;
+        }
+      } else {
+        charIndex -= 1;
+        typeEl.textContent = current.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+      }
+      setTimeout(tickType, deleting ? 28 : 42);
+    }
+    tickType();
+
+    const sections = [
+      ["Loader", "Brand spinner overlay", "index.html"],
+      ["Hero", "#home", "index.html#home"],
+      ["Properties", "#properties", "index.html#properties"],
+      ["3D View", "#view3d", "index.html#view3d"],
+      ["Agents", "#agents", "index.html#agents"],
+      ["Impact", "#presence", "index.html#presence"],
+      ["Odyssey", "#odyssey", "index.html#odyssey"],
+      ["Events", "#events", "index.html#events"],
+      ["Testimonials", "#testimonials", "index.html#testimonials"],
+      ["Enquire", "#enquire", "index.html#enquire"],
+    ];
+
+    document.getElementById("sectionList").innerHTML = sections.map((item, i) => `
+      <li style="animation-delay:${0.05 + i * 0.05}s">
+        <span class="num">${i + 1}</span>
+        <div>
+          <strong>${item[0]}</strong>
+          <div class="muted" style="font-size:0.85rem">${item[1]}</div>
+        </div>
+        <a href="${item[2]}">Open</a>
+      </li>
+    `).join("");
+
+    const treeText = `website/
+├── index.html
+├── readme.html          ← animated README
+├── README.md
+├── css/styles.css
+├── js/main.js
+├── js/view3d.js
+└── assets/
+    ├── readme-banner.svg
+    └── readme-flow.svg`;
+
+    const tree = document.getElementById("tree");
+    treeText.split("").forEach((ch, i) => {
+      const span = document.createElement("span");
+      span.textContent = ch;
+      span.style.animationDelay = `${i * 0.008}s`;
+      span.style.animationName = "rise";
+      span.style.animationDuration = "0.01s";
+      span.style.animationFillMode = "forwards";
+      tree.appendChild(span);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = document.getElementById("runCmd").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyBtn").textContent = "Copied";
+        setTimeout(() => { document.getElementById("copyBtn").textContent = "Copy"; }, 1200);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

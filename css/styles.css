@@ -957,6 +957,25 @@ body.is-loading {
   font-size: 0.85rem;
 }
 
+.presence__cities {
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.presence__cities li {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
 .stats {
   display: grid;
   gap: 1rem;
@@ -1275,6 +1294,20 @@ body.is-loading {
   color: #f6f7f9;
   padding: 1rem 0;
   font-size: 0.9rem;
+}
+
+.footer__bar-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+@media (min-width: 768px) {
+  .footer__bar-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
 }
 
 /* FAB */
